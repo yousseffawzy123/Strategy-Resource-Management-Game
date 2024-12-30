@@ -60,6 +60,36 @@ public class ResourceTypes {
             return recipe;
         }
     }
+        // Enum for Advanced Resources
+    public enum AdvancedResource {
+        ACTUATEURS("Actuateurs", "Images/Actuators.png", "Plaques + Circuits"),
+        CELLULES_ENERGETIQUES("Cellules énergétiques", "Images/EnergyCells.png", "Or + Fils + Charbon"),
+        NOYAU_MACHINE("Noyau de machine", "Images/MachineCore.png", "Circuits + Plaques "),
+        CADRE_ROBOT("Cadre de robot", "Images/RobotFrame.png", "Plaques + Briques");
+
+        private final String name;
+        private final String imagePath;
+        private final String recipe;
+
+        AdvancedResource(String name, String imagePath, String recipe) {
+            this.name = name;
+            this.imagePath = imagePath;
+            this.recipe = recipe;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public String getImagePath() {
+            return imagePath;
+        }
+
+        public String getRecipe() {
+            return recipe;
+        }
+    }
+    
 
     // Create a HashMap to store resources and their associated images
     public static HashMap<Object, ImageIcon> createResourceImageMap() {
