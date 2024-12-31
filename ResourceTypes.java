@@ -5,7 +5,7 @@ import java.util.HashMap;
 public class ResourceTypes {
 
     // Enum for Core Resources
-    public enum CoreResource {
+    public enum ressourcedebase {
         MINERAI_DE_FER("Minerai de fer", "Images/Ironeore.png"),
         CHARBON("Charbon", "Images/Coal.png"),
         OR("Or", "Images/Gold.png"),
@@ -31,7 +31,7 @@ public class ResourceTypes {
     }
 
     // Enum for Intermediate Resources
-    public enum IntermediateResource {
+    public enum resourceIntermediaire {
         ACIER("Acier", "Images/Steel.png", "Minerai de fer + Charbon"),
         FILS("Fils", "Images/Wires.png", "Minerai de cuivre"),
         PLAQUES("Plaques", "Images/Plates.png", "Acier"),
@@ -61,7 +61,7 @@ public class ResourceTypes {
         }
     }
         // Enum for Advanced Resources
-    public enum AdvancedResource {
+    public enum resourceavancee {
         ACTUATEURS("Actuateurs", "Images/Actuators.png", "Plaques + Circuits"),
         CELLULES_ENERGETIQUES("Cellules énergétiques", "Images/EnergyCells.png", "Or + Fils + Charbon"),
         NOYAU_MACHINE("Noyau de machine", "Images/MachineCore.png", "Circuits + Plaques "),

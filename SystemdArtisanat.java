@@ -1,6 +1,6 @@
-class CraftingSystem {
+class SystemdArtisanat {
 
-    public boolean craft(Object resource, Inventory inventory) {
+    public boolean artisanat(Object resource, Inventory inventory) {
         if (resource == ResourceTypes.IntermediateResource.ACIER) {
             // Recipe: Minerai de fer + Charbon
             if (inventory.hasItem(ResourceTypes.CoreResource.MINERAI_DE_FER, 2) &&
@@ -80,7 +80,7 @@ class CraftingSystem {
         }
 
         // If no valid recipe is matched, crafting fails
-        System.out.println("Crafting failed: Not enough resources or invalid recipe.");
+        System.out.println("l'artisanat a echoue:pas assez de ressources ou recette invalide");
         return false;
     }
 }
