@@ -8,36 +8,36 @@ public class ResourceManagementGame {
     public static void main(String[] args) {
         // Example game loop to test crafting
 
-        Inventory inventory = new Inventory();
+        Inventaire inventaire = new Inventaire();
 
         // Add initial resources to inventory
-        inventory.addItem(ResourceTypes.CoreResource.MINERAI_DE_FER, 10);
-        inventory.addItem(ResourceTypes.CoreResource.CHARBON, 5);
-        inventory.addItem(ResourceTypes.CoreResource.MINERAI_DE_CUIVRE, 5);
-        inventory.addItem(ResourceTypes.CoreResource.OR, 3);
+        inventaire.ajouterarticle(ResourceTypes.RessourcesDeBases.MINERAI_DE_FER, 10);
+        inventaire.ajouterarticle(ResourceTypes.RessourcesDeBases.CHARBON, 5);
+        inventaire.ajouterarticle(ResourceTypes.RessourcesDeBases.MINERAI_DE_CUIVRE, 5);
+        inventaire.ajouterarticle(ResourceTypes.RessourcesDeBases.OR, 3);
 
         // Test crafting system
-        CraftingSystem craftingSystem = new CraftingSystem();
+        SystemdArtisanat systemDArtisanat = new SystemdArtisanat();
 
         // Manually craft Acier (Steel)
-        boolean craftedAcier = craftingSystem.craft(
-            ResourceTypes.IntermediateResource.ACIER,
-            inventory
+        boolean acierFabrique = systemDArtisanat.artisanat(
+            ResourceTypes.RessourcesIntermediaires.ACIER,
+            inventaire
         );
-        if (craftedAcier) {
-            System.out.println("Successfully crafted Acier (Steel)!");
+        if (acierFabrique) {
+            System.out.println("acier fabrique avec succes");
         }
 
         // Manually craft Circuits
-        boolean craftedCircuits = craftingSystem.craft(
-            ResourceTypes.IntermediateResource.CIRCUITS,
-            inventory
+        boolean circuitsFabriques = systemDArtisanat.artisanat(
+            ResourceTypes.RessourcesIntermediaires.CIRCUITS,
+            inventaire
         );
-        if (craftedCircuits) {
-            System.out.println("Successfully crafted Circuits!");
+        if (circuitsFabriques) {
+            System.out.println("circuits fabriques avec succes");
         }
 
         // Check inventory contents
-        inventory.printInventory();
+        inventaire.printInventory();
     }
 }
