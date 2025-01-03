@@ -1,5 +1,7 @@
+import java.util.HashMap;
+import java.util.Map;
 
-class Inventaire {
+public class Inventaire {
     private final HashMap<Object, Integer> items;
 
     public Inventaire() {
@@ -24,13 +26,16 @@ class Inventaire {
     }
 
     public boolean aunarticlee(Object resource, int quantity) {
-        return getItemCount(resource) >= quantity;
+        return getnombredarticle(resource) >= quantity;
     }
 
     public void printInventory() {
-        System.out.println("Inventory Contents:");
+        System.out.println("contenu de l'inventaire:");
         for (Map.Entry<Object, Integer> entry : items.entrySet()) {
             System.out.println("- " + entry.getKey() + ": " + entry.getValue());
         }
+    }
+    public HashMap<Object, Integer> obtenirArticle(){
+        return items;
     }
 }
