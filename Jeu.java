@@ -51,8 +51,8 @@ public class Jeu extends JPanel implements KeyListener {
     private void ouvrirCraftingTable() {
             // Créez une instance de CraftingTableUI avec l'inventaire du joueur
             Inventaire inventaire = joueur.getInventaire(); // Assurez-vous que Joueur a un inventaire
-            CraftingTableUI craftingTableUI = new CraftingTableUI(inventaire);
-            craftingTableUI.setVisible(true);
+            CraftingTableau craftingTableau = new CraftingTableau(inventaire);
+            craftingTableau.setVisible(true);
 }
 
     @Override
