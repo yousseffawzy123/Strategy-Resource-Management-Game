@@ -58,9 +58,6 @@ public class InventairePage extends JFrame {
 
                 // Récupérer l'image associée à la ressource
                 ImageIcon icon = resourceImageMap.get(resource);
-                if (icon == null) {
-                    icon = new ImageIcon("Images/default.jpeg"); // Image par défaut si l'image est introuvable
-                }
 
                 // Redimensionner l'image pour qu'elle ait une taille cohérente
                 Image scaledImage = icon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);

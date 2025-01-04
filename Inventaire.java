@@ -38,4 +38,5 @@ public class Inventaire {
     public HashMap<Object, Integer> obtenirArticle(){
         return items;
     }
+    
 }

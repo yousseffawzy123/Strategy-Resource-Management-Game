@@ -66,20 +66,13 @@ public class Jeu extends JPanel implements KeyListener {
 
 
 
-    public static void main(String[] args){
-    
+    public static void main(String[] args) {
+    // Afficher la page de départ
+    SwingUtilities.invokeLater(() -> {
+        PageDeDepart pagedeDerpart = new PageDeDepart();
+        pagedeDerpart.setVisible(true);
+    });
+}
 
-        // Créez la fenêtre principale
-        JFrame frame = new JFrame("Jeu Ressources");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(700, 700);
-
-        // Ajouter le jeu dans la fenêtre principale
-        Jeu jeu = new Jeu();
-        frame.add(jeu);
-        frame.setVisible(true);
-        
-
-    }
 }
 
