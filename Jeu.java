@@ -20,6 +20,8 @@ public class Jeu extends JPanel implements KeyListener {
         inventaire.ajouterarticle(ResourceTypes.RessourcesDeBases.MINERAI_DE_FER, 10);
         inventaire.ajouterarticle(ResourceTypes.RessourcesDeBases.CHARBON, 5);
         inventaire.ajouterarticle(ResourceTypes.RessourcesIntermediaires.ACIER, 3);
+        inventaire.ajouterarticle(ResourceTypes.RessourcesIntermediaires.FILS,3);
+        inventaire.ajouterarticle(ResourceTypes.RessourcesDeBases.OR,2);
     }
 
     @Override

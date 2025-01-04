@@ -6,7 +6,7 @@ public class ResourceTypes {
 
     // Enum for Core Resources
     public enum RessourcesDeBases {
-        MINERAI_DE_FER("Minerai de fer", "Images/Ironeore.png"),
+        MINERAI_DE_FER("Minerai de fer", "Images/Ironore.png"),
         CHARBON("Charbon", "Images/Coal.png"),
         OR("Or", "Images/Gold.png"),
         BOIS("Bois", "Images/wood.png"),
