@@ -32,16 +32,16 @@ public class Joueur {
         return this.image;
     }
 
-    public void marcher(int directionX, int directionY, int lignes, int col){
+    public void marcher(int directionX, int directionY, int lignes, int col, Object[][] grille) {
         int nouveauX = x + directionX;
         int nouveauY = y + directionY;
-
-        if(nouveauX >= 0 && nouveauX < lignes){
-            x = nouveauX;
-        }
-        if(nouveauY >= 0 && nouveauY < col){
-            y = nouveauY;
+        if (nouveauX >= 0 && nouveauX < lignes && nouveauY >= 0 && nouveauY < col) {
+            if (grille[nouveauX][nouveauY] == null) {
+                x = nouveauX;
+                y = nouveauY;
+            }
         }
     }
+    
     
 }

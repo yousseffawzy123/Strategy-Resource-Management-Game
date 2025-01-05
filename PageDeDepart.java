@@ -1,8 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
-import java.awt.event.ComponentAdapter;
-import java.awt.event.ComponentEvent;
 
 public class PageDeDepart extends JFrame {
     private JLabel backgroundLabel;
@@ -20,14 +18,6 @@ public class PageDeDepart extends JFrame {
         backgroundLabel = new JLabel(backgroundIcon);
         backgroundLabel.setLayout(new BorderLayout()); 
         add(backgroundLabel);
-
-        
-        addComponentListener(new ComponentAdapter() {
-            @Override
-            public void componentResized(ComponentEvent e) {
-                redimensionnerImage();
-            }
-        });
 
         
         JLabel titleLabel = new JLabel("JEU POO");
@@ -81,15 +71,10 @@ public class PageDeDepart extends JFrame {
         backgroundLabel.add(centeredPanel, BorderLayout.CENTER);
 
     
-        redimensionnerImage();
+        
     }
 
-    private void redimensionnerImage() {
-        int width = getWidth();
-        int height = getHeight();
-        Image scaledImage = backgroundIcon.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH);
-        backgroundLabel.setIcon(new ImageIcon(scaledImage));
-    }
+    
 
     
 }
