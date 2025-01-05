@@ -1,5 +1,7 @@
 import java.awt.*;
 import javax.swing.*;
+import java.util.Random;
+
 
 public class Carte extends JPanel{ 
     private int lignes;
@@ -9,13 +11,15 @@ public class Carte extends JPanel{
     
 
 
-    public Carte(int lignes, int col){
-        this.lignes = lignes;
-        this.col = col;
-        this.grille = new Object[lignes][col];
-        this.fond_ecran = new ImageIcon("Images/carte.jpg").getImage();
-        
+    public Carte(int lignes, int col) {
+    this.lignes = lignes;
+    this.col = col;
+    this.grille = new Object[lignes][col];
+    this.fond_ecran = new ImageIcon("Images/carte.jpg").getImage();
+    regenererResources(10, 5);
+    
     }
+
 
     public int getLignes(){
         return lignes;
@@ -25,9 +29,30 @@ public class Carte extends JPanel{
         return col;
     }
 
+    public Object[][] getGrille() {
+        return grille;
+    }
+
     public void ajouterObjet(int x, int y, Object objet){
         if (x >= 0 && x < this.lignes && y >= 0 && y < this.col){
             grille[x][y] = objet;
+        }
+    }
+
+    public void genererRessourcesAleatoires(int nombreDeRessources) {
+        Random random = new Random();
+        ResourceTypes.RessourcesDeBases[] ressources = ResourceTypes.RessourcesDeBases.values();
+    
+        int ressourcesPlacees = 0;
+    
+        while (ressourcesPlacees < nombreDeRessources) {
+            int x = random.nextInt(lignes);
+            int y = random.nextInt(col);    // Positi
+            if (grille[x][y] == null) {
+                ResourceTypes.RessourcesDeBases ressource = ressources[random.nextInt(ressources.length)];
+                grille[x][y] = ressource;
+                ressourcesPlacees++;
+            }
         }
     }
 
@@ -39,28 +64,28 @@ public class Carte extends JPanel{
         }
         int largeur_cell = getWidth() / col;
         int longueur_cell = getHeight() / lignes;
-        g.setColor(Color.LIGHT_GRAY);
-        for (int i = 1; i < lignes; i++) {
-            g.drawLine(0, i * longueur_cell, getWidth(), i * longueur_cell);
-        }
-        for (int j = 1; j < col; j++) {
-            g.drawLine(j * largeur_cell, 0, j * largeur_cell, getHeight());
-        }
-
         for (int i = 0; i < lignes; i++) {
             for (int j = 0; j < col; j++) {
                 Object cellContent = grille[i][j];
-                if (cellContent instanceof Joueur joueur) {
+                if (cellContent instanceof ResourceTypes.RessourcesDeBases ressource) {
+                    ImageIcon icon = new ImageIcon(ressource.getImagePath());
+                    g.drawImage(icon.getImage(), j * largeur_cell, i * longueur_cell, largeur_cell, longueur_cell, this);
+                } else if (cellContent instanceof Joueur joueur) {
                     g.drawImage(joueur.getImage(), j * largeur_cell, i * longueur_cell, largeur_cell, longueur_cell, this);
-                }
+               }
             }
         }
-    }
+}
+
 
     public void ChangerPositionJoueur(int ancienX, int ancienY, int nouveauX, int nouveauY, Joueur joueur){
         grille[ancienX][ancienY] = null;
         grille[nouveauX][nouveauY] = joueur;
     }
 
-
+    public void regenererResources(int intervale, int nb_resources) {
+        Timer timer = new Timer(intervale * 1000, e -> genererRessourcesAleatoires(nb_resources));
+        timer.start(); 
+    }
+    
 }

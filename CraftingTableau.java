@@ -1,3 +1,4 @@
+
 import javax.swing.*;
 import java.awt.*;
 import java.util.HashMap;
@@ -26,11 +27,10 @@ public class CraftingTableau extends JFrame {
         ajouterRecette(ResourceTypes.RessourcesIntermediaires.FILS, craftingPanel);
         ajouterRecette(ResourceTypes.RessourcesIntermediaires.PLAQUES, craftingPanel);
         ajouterRecette(ResourceTypes.RessourcesIntermediaires.CIRCUITS, craftingPanel);
-        ajouterRecette(ResourceTypes.RessourcesIntermediaires.BRIQUES, craftingPanel);
-        ajouterRecette(ResourceTypes.RessourcesAvancees.ACTUATEURS, craftingPanel);
-        ajouterRecette(ResourceTypes.RessourcesAvancees.CELLULES_ENERGETIQUES, craftingPanel);
+        ajouterRecette(ResourceTypes.RessourcesAvancees.MOTEUR, craftingPanel);
+        ajouterRecette(ResourceTypes.RessourcesAvancees.BATTERIE, craftingPanel);
         ajouterRecette(ResourceTypes.RessourcesAvancees.NOYAU_MACHINE, craftingPanel);
-        ajouterRecette(ResourceTypes.RessourcesAvancees.CADRE_ROBOT, craftingPanel);
+        
 
         // Ajouter le panneau des recettes à la fenêtre
         JScrollPane scrollPane = new JScrollPane(craftingPanel);
