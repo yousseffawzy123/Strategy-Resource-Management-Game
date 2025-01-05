@@ -1,5 +1,4 @@
 import javax.swing.*;
-import java.awt.*;
 import java.util.HashMap;
 
 public class ResourceTypes {
@@ -32,17 +31,17 @@ public class ResourceTypes {
 
     // Enum for Intermediate Resources
     public enum RessourcesIntermediaires {
-        ACIER("Acier", "Images/Steel.png", "Minerai de fer + Charbon"),
-        FILS("Fils", "Images/Wires.png", "Minerai de cuivre"),
-        PLAQUES("Plaques", "Images/Plates.png", "Acier"),
-        CIRCUITS("Circuits", "Images/Circuits.png", "Fils + Or"),
-        BRIQUES("Briques", "Images/Bricks.png", "Pierre + Charbon");
+        ACIER("Acier", "Images/Steel.png", new String[]{"2 Minerai de fer", "1 Charbon"}),
+        FILS("Fils", "Images/Wires.png", new String[]{"1 Minerai de cuivre"}),
+        PLAQUES("Plaques", "Images/Plates.png", new String[]{"1 Acier"}),
+        CIRCUITS("Circuits", "Images/Circuits.png", new String[]{"2 Fils", "1 Or"}),
+        BRIQUES("Briques", "Images/Bricks.png", new String[]{"2 Pierre", "1 Charbon"});
 
         private final String name;
         private final String imagePath;
-        private final String recipe;
+        private final String[] recipe;
 
-        RessourcesIntermediaires(String name, String imagePath, String recipe) {
+        RessourcesIntermediaires(String name, String imagePath, String[] recipe) {
             this.name = name;
             this.imagePath = imagePath;
             this.recipe = recipe;
@@ -56,22 +55,23 @@ public class ResourceTypes {
             return imagePath;
         }
 
-        public String getRecipe() {
+        public String[] getRecipe() {
             return recipe;
         }
     }
-        // Enum for Advanced Resources
+
+    // Enum for Advanced Resources
     public enum RessourcesAvancees {
-        ACTUATEURS("Actuateurs", "Images/Actuators.png", "Plaques + Circuits"),
-        CELLULES_ENERGETIQUES("Cellules énergétiques", "Images/EnergyCells.png", "Or + Fils + Charbon"),
-        NOYAU_MACHINE("Noyau de machine", "Images/MachineCore.png", "Circuits + Plaques "),
-        CADRE_ROBOT("Cadre de robot", "Images/RobotFrame.png", "Plaques + Briques");
+        ACTUATEURS("Actuateurs", "Images/Actuators.png", new String[]{"1 Plaques", "1 Circuits"}),
+        CELLULES_ENERGETIQUES("Cellules énergétiques", "Images/EnergyCells.png", new String[]{"1 Or", "2 Fils", "1 Charbon"}),
+        NOYAU_MACHINE("Noyau de machine", "Images/MachineCore.png", new String[]{"1 Circuits", "2 Plaques"}),
+        CADRE_ROBOT("Cadre de robot", "Images/RobotFrame.png", new String[]{"2 Plaques", "1 Briques"});
 
         private final String name;
         private final String imagePath;
-        private final String recipe;
+        private final String[] recipe;
 
-        RessourcesAvancees(String name, String imagePath, String recipe) {
+        RessourcesAvancees(String name, String imagePath, String[] recipe) {
             this.name = name;
             this.imagePath = imagePath;
             this.recipe = recipe;
@@ -85,13 +85,12 @@ public class ResourceTypes {
             return imagePath;
         }
 
-        public String getRecipe() {
+        public String[] getRecipe() {
             return recipe;
         }
     }
-    
 
-   // Create a HashMap to store resources and their associated images
+    // Create a HashMap to store resources and their associated images
     public static HashMap<Object, ImageIcon> createResourceImageMap() {
         HashMap<Object, ImageIcon> resourceImageMap = new HashMap<>();
 
