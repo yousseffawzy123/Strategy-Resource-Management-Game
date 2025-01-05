@@ -36,17 +36,17 @@ public class SystemdArtisanat {
                 inventaire.ajouterarticle(ResourceTypes.RessourcesIntermediaires.PLAQUES, 1);
                 return true;
             }
-        } else if (resource == ResourceTypes.RessourcesAvancees.ACTUATEURS) {
+        } else if (resource == ResourceTypes.RessourcesAvancees.MOTEUR) {
             // Recette: 2 Plaques d'acier + 1 Circuit
             if (inventaire.aunarticlee(ResourceTypes.RessourcesIntermediaires.PLAQUES, 2) &&
                 inventaire.aunarticlee(ResourceTypes.RessourcesIntermediaires.CIRCUITS, 1)) {
 
                 inventaire.supprimer(ResourceTypes.RessourcesIntermediaires.PLAQUES, 2);
                 inventaire.supprimer(ResourceTypes.RessourcesIntermediaires.CIRCUITS, 1);
-                inventaire.ajouterarticle(ResourceTypes.RessourcesAvancees.ACTUATEURS, 1);
+                inventaire.ajouterarticle(ResourceTypes.RessourcesAvancees.MOTEUR, 1);
                 return true;
             }
-        } else if (resource == ResourceTypes.RessourcesAvancees.CELLULES_ENERGETIQUES) {
+        } else if (resource == ResourceTypes.RessourcesAvancees.BATTERIE) {
             // Recette: 2 Or + 2 Fils + 1 Charbon
             if (inventaire.aunarticlee(ResourceTypes.RessourcesDeBases.OR, 2) &&
                 inventaire.aunarticlee(ResourceTypes.RessourcesIntermediaires.FILS, 2) &&
@@ -55,7 +55,7 @@ public class SystemdArtisanat {
                 inventaire.supprimer(ResourceTypes.RessourcesDeBases.OR, 2);
                 inventaire.supprimer(ResourceTypes.RessourcesIntermediaires.FILS, 2);
                 inventaire.supprimer(ResourceTypes.RessourcesDeBases.CHARBON, 1);
-                inventaire.ajouterarticle(ResourceTypes.RessourcesAvancees.CELLULES_ENERGETIQUES, 1);
+                inventaire.ajouterarticle(ResourceTypes.RessourcesAvancees.BATTERIE, 1);
                 return true;
             }
         } else if (resource == ResourceTypes.RessourcesAvancees.NOYAU_MACHINE) {
@@ -66,16 +66,6 @@ public class SystemdArtisanat {
                 inventaire.supprimer(ResourceTypes.RessourcesIntermediaires.CIRCUITS, 3);
                 inventaire.supprimer(ResourceTypes.RessourcesIntermediaires.PLAQUES, 2);
                 inventaire.ajouterarticle(ResourceTypes.RessourcesAvancees.NOYAU_MACHINE, 1);
-                return true;
-            }
-        } else if (resource == ResourceTypes.RessourcesAvancees.CADRE_ROBOT) {
-            // Recette: 4 Plaques d'acier + 2 Briques
-            if (inventaire.aunarticlee(ResourceTypes.RessourcesIntermediaires.PLAQUES, 4) &&
-                inventaire.aunarticlee(ResourceTypes.RessourcesIntermediaires.BRIQUES, 2)) {
-
-                inventaire.supprimer(ResourceTypes.RessourcesIntermediaires.PLAQUES, 4);
-                inventaire.supprimer(ResourceTypes.RessourcesIntermediaires.BRIQUES, 2);
-                inventaire.ajouterarticle(ResourceTypes.RessourcesAvancees.CADRE_ROBOT, 1);
                 return true;
             }
         }

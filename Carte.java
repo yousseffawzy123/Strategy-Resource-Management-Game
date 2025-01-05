@@ -1,7 +1,7 @@
 import java.awt.*;
 import javax.swing.*;
 import java.util.Random;
-import java.util.ArrayList;
+
 
 public class Carte extends JPanel{ 
     private int lignes;
@@ -11,13 +11,15 @@ public class Carte extends JPanel{
     
 
 
-    public Carte(int lignes, int col){
-        this.lignes = lignes;
-        this.col = col;
-        this.grille = new Object[lignes][col];
-        this.fond_ecran = new ImageIcon("Images/carte.jpg").getImage();
-        
+    public Carte(int lignes, int col) {
+    this.lignes = lignes;
+    this.col = col;
+    this.grille = new Object[lignes][col];
+    this.fond_ecran = new ImageIcon("Images/carte.jpg").getImage();
+    regenererResources(10, 5);
+    
     }
+
 
     public int getLignes(){
         return lignes;
@@ -81,5 +83,9 @@ public class Carte extends JPanel{
         grille[nouveauX][nouveauY] = joueur;
     }
 
-
+    public void regenererResources(int intervale, int nb_resources) {
+        Timer timer = new Timer(intervale * 1000, e -> genererRessourcesAleatoires(nb_resources));
+        timer.start(); 
+    }
+    
 }

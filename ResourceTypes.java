@@ -34,8 +34,7 @@ public class ResourceTypes {
         ACIER("Acier", "Images/Steel.png", new String[]{"2 Minerai de fer", "1 Charbon"}),
         FILS("Fils", "Images/Wires.png", new String[]{"1 Minerai de cuivre"}),
         PLAQUES("Plaques", "Images/Plates.png", new String[]{"1 Acier"}),
-        CIRCUITS("Circuits", "Images/Circuits.png", new String[]{"2 Fils", "1 Or"}),
-        BRIQUES("Briques", "Images/Bricks.png", new String[]{"2 Pierre", "1 Charbon"});
+        CIRCUITS("Circuits", "Images/Circuits.png", new String[]{"2 Fils", "1 Or"});
 
         private final String name;
         private final String imagePath;
@@ -62,10 +61,9 @@ public class ResourceTypes {
 
     // Enum for Advanced Resources
     public enum RessourcesAvancees {
-        ACTUATEURS("Actuateurs", "Images/Actuators.png", new String[]{"1 Plaques", "1 Circuits"}),
-        CELLULES_ENERGETIQUES("Cellules énergétiques", "Images/EnergyCells.png", new String[]{"1 Or", "2 Fils", "1 Charbon"}),
-        NOYAU_MACHINE("Noyau de machine", "Images/MachineCore.png", new String[]{"1 Circuits", "2 Plaques"}),
-        CADRE_ROBOT("Cadre de robot", "Images/RobotFrame.png", new String[]{"2 Plaques", "1 Briques"});
+        MOTEUR("Moteur", "Images/Actuators.png", new String[]{"1 Plaques", "1 Circuits"}),
+        BATTERIE("Batterie", "Images/EnergyCells.png", new String[]{"1 Or", "2 Fils", "1 Charbon"}),
+        NOYAU_MACHINE("Noyau de machine", "Images/MachineCore.png", new String[]{"1 Moteur", "2 Batterie"});
 
         private final String name;
         private final String imagePath;

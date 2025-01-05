@@ -16,7 +16,7 @@ public class Jeu extends JPanel implements KeyListener {
         setFocusable(true);
         requestFocusInWindow();
         addKeyListener(this);
-        carte.genererRessourcesAleatoires(10);
+        carte.genererRessourcesAleatoires(8);
         
         
     }
