@@ -11,7 +11,6 @@ public class Inventaire {
     public void ajouterarticle(Object article, int quantite) {
         if (quantite > 0) {
             items.put(article, items.getOrDefault(article, 0) + quantite);
-            System.out.println("Ajouté " + quantite + " x " + article + " dans l'inventaire.");
         }
     }
 
@@ -23,7 +22,6 @@ public class Inventaire {
             } else {
                 items.remove(article);
             }
-            System.out.println("Supprimé " + quantite + " x " + article + " de l'inventaire.");
         }
     }
 
@@ -36,15 +34,10 @@ public class Inventaire {
     }
 
     public void printInventory() {
-        System.out.println("contenu de l'inventaire:");
         for (Map.Entry<Object, Integer> entry : items.entrySet()) {
             System.out.println("- " + entry.getKey() + ": " + entry.getValue());
         }
     }
-    public void viderInventaire() {
-    this.items.clear(); // 'articles' est la map qui contient les ressources
-}
-
     public HashMap<Object, Integer> obtenirArticle(){
         return items;
     }
