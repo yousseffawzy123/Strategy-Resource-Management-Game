@@ -17,7 +17,6 @@ public class Carte extends JPanel{
     this.grille = new Object[lignes][col];
     this.fond_ecran = new ImageIcon("Images/carte.jpg").getImage();
     regenererResources(10, 5);
-    
     }
 
 
@@ -47,7 +46,7 @@ public class Carte extends JPanel{
     
         while (ressourcesPlacees < nombreDeRessources) {
             int x = random.nextInt(lignes);
-            int y = random.nextInt(col);    // Positi
+            int y = random.nextInt(col);
             if (grille[x][y] == null) {
                 ResourceTypes.RessourcesDeBases ressource = ressources[random.nextInt(ressources.length)];
                 grille[x][y] = ressource;
@@ -72,7 +71,9 @@ public class Carte extends JPanel{
                     g.drawImage(icon.getImage(), j * largeur_cell, i * longueur_cell, largeur_cell, longueur_cell, this);
                 } else if (cellContent instanceof Joueur joueur) {
                     g.drawImage(joueur.getImage(), j * largeur_cell, i * longueur_cell, largeur_cell, longueur_cell, this);
-               }
+                } else if (cellContent instanceof Recolteuse recolteuse) {
+                g.drawImage(recolteuse.getImage().getImage(), j * largeur_cell, i * longueur_cell, largeur_cell, longueur_cell, this);
+                }
             }
         }
 }
@@ -86,6 +87,13 @@ public class Carte extends JPanel{
     public void regenererResources(int intervale, int nb_resources) {
         Timer timer = new Timer(intervale * 1000, e -> genererRessourcesAleatoires(nb_resources));
         timer.start(); 
+    }
+
+    public void ajouterRecolteuse(int x, int y) {
+        if (grille[x][y] == null) {
+            grille[x][y] = new Recolteuse(x, y, this);
+            repaint();
+        }
     }
     
 }

@@ -7,6 +7,7 @@ public class Joueur {
     private Image image;
     private int x;
     private int y;
+    private int or = 0;
 
     public Joueur(int lignes, int cols){
         this.inventaire = new Inventaire();
@@ -28,6 +29,11 @@ public class Joueur {
         return y;
     }
 
+    public void setPosition(int nx, int ny){
+        this.x = nx;
+        this.y = ny;
+    }
+
     public Image getImage(){
         return this.image;
     }
@@ -40,6 +46,22 @@ public class Joueur {
                 x = nouveauX;
                 y = nouveauY;
             }
+        }
+    }
+
+    public int getOr() {
+        return or;
+    }
+
+    public void ajouterOr(int montant) {
+        if (montant > 0) {
+            this.or += montant;
+        }
+    }
+
+    public void retirerOr(int montant) {
+        if (montant > 0 && this.or >= montant) {
+            this.or -= montant;
         }
     }
     

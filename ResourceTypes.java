@@ -2,8 +2,6 @@ import javax.swing.*;
 import java.util.HashMap;
 
 public class ResourceTypes {
-
-    // Enum for Core Resources
     public enum RessourcesDeBases {
         MINERAI_DE_FER("Minerai de fer", "Images/Ironore.png"),
         CHARBON("Charbon", "Images/Coal.png"),
@@ -28,8 +26,6 @@ public class ResourceTypes {
             return imagePath;
         }
     }
-
-    // Enum for Intermediate Resources
     public enum RessourcesIntermediaires {
         ACIER("Acier", "Images/Steel.png", new String[]{"2 Minerai de fer", "1 Charbon"}),
         FILS("Fils", "Images/Wires.png", new String[]{"1 Minerai de cuivre"}),
@@ -58,8 +54,6 @@ public class ResourceTypes {
             return recipe;
         }
     }
-
-    // Enum for Advanced Resources
     public enum RessourcesAvancees {
         MOTEUR("Moteur", "Images/Actuators.png", new String[]{"1 Plaques", "1 Circuits"}),
         BATTERIE("Batterie", "Images/EnergyCells.png", new String[]{"1 Or", "2 Fils", "1 Charbon"}),
@@ -87,24 +81,16 @@ public class ResourceTypes {
             return recipe;
         }
     }
-
-    // Create a HashMap to store resources and their associated images
     public static HashMap<Object, ImageIcon> createResourceImageMap() {
         HashMap<Object, ImageIcon> resourceImageMap = new HashMap<>();
-
-        // Adding each RessourcesDeBase to the map
         for (RessourcesDeBases resource : RessourcesDeBases.values()) {
             ImageIcon icon = new ImageIcon(resource.getImagePath());
             resourceImageMap.put(resource, icon);
         }
-
-        // Adding each RessourcesIntermediaires to the map
         for (RessourcesIntermediaires resource : RessourcesIntermediaires.values()) {
             ImageIcon icon = new ImageIcon(resource.getImagePath());
             resourceImageMap.put(resource, icon);
         }
-
-        // Adding each RessourcesAvancees to the map
         for (RessourcesAvancees resource : RessourcesAvancees.values()) {
             ImageIcon icon = new ImageIcon(resource.getImagePath());
             resourceImageMap.put(resource, icon);

@@ -11,18 +11,14 @@ public class CraftingTableau extends JFrame {
     public CraftingTableau(Inventaire inventaire) {
         this.inventaire = inventaire;
         this.systemdArtisanat = new SystemdArtisanat();
-        this.imageMap = ResourceTypes.createResourceImageMap(); // Récupérer la carte des images des ressources
+        this.imageMap = ResourceTypes.createResourceImageMap();
 
         setTitle("Crafting Table");
         setSize(600, 600);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLayout(new BorderLayout());
-
-        // Panneau pour afficher toutes les recettes
         JPanel craftingPanel = new JPanel();
-        craftingPanel.setLayout(new BoxLayout(craftingPanel, BoxLayout.Y_AXIS)); // Ajouter les recettes verticalement
-
-        // Ajouter des recettes
+        craftingPanel.setLayout(new BoxLayout(craftingPanel, BoxLayout.Y_AXIS));
         ajouterRecette(ResourceTypes.RessourcesIntermediaires.ACIER, craftingPanel);
         ajouterRecette(ResourceTypes.RessourcesIntermediaires.FILS, craftingPanel);
         ajouterRecette(ResourceTypes.RessourcesIntermediaires.PLAQUES, craftingPanel);
@@ -30,14 +26,9 @@ public class CraftingTableau extends JFrame {
         ajouterRecette(ResourceTypes.RessourcesAvancees.MOTEUR, craftingPanel);
         ajouterRecette(ResourceTypes.RessourcesAvancees.BATTERIE, craftingPanel);
         ajouterRecette(ResourceTypes.RessourcesAvancees.NOYAU_MACHINE, craftingPanel);
-        
-
-        // Ajouter le panneau des recettes à la fenêtre
         JScrollPane scrollPane = new JScrollPane(craftingPanel);
         add(scrollPane, BorderLayout.CENTER);
-
-        // Ajouter le bouton pour afficher l'inventaire
-        JButton showInventoryButton = new JButton("Afficher l'Inventaire");
+        JButton showInventoryButton = new JButton("Afficher Inventaire");
         showInventoryButton.addActionListener(e -> new InventairePage(inventaire));
         add(showInventoryButton, BorderLayout.SOUTH);
     }
@@ -45,12 +36,8 @@ public class CraftingTableau extends JFrame {
     private void ajouterRecette(Object resource, JPanel panel) {
         JPanel recettePanel = new JPanel();
         recettePanel.setLayout(new FlowLayout(FlowLayout.LEFT));
-
-        // Initialiser le nom de la ressource et la recette
         final String resourceName;
         String[] recipe = null;
-
-        // Vérifier le type de ressource et récupérer son nom et sa recette
         if (resource instanceof ResourceTypes.RessourcesIntermediaires) {
             resourceName = ((ResourceTypes.RessourcesIntermediaires) resource).getName();
             recipe = ((ResourceTypes.RessourcesIntermediaires) resource).getRecipe();
@@ -58,109 +45,77 @@ public class CraftingTableau extends JFrame {
             resourceName = ((ResourceTypes.RessourcesAvancees) resource).getName();
             recipe = ((ResourceTypes.RessourcesAvancees) resource).getRecipe();
         } else {
-            return; // Si ce n'est pas une ressource valide, on ne fait rien
+            return;
         }
-
-        // Ajouter le nom de la ressource finale
         JLabel resourceLabel = new JLabel("<html><b>" + resourceName + "</b></html>");
         recettePanel.add(resourceLabel);
-
-        // Ajouter les ingrédients avec leurs quantités
         if (recipe != null) {
             for (String ingredientEntry : recipe) {
-                // Diviser "quantité NomDeRessource" en parties
                 String[] parts = ingredientEntry.trim().split(" ", 2);
-                int quantity = 1; // Quantité par défaut
-                String ingredientName = ingredientEntry; // Nom par défaut
+                int quantity = 1;
+                String ingredientName = ingredientEntry;
 
-                // Vérifier si une quantité est spécifiée
                 if (parts.length == 2) {
                     try {
-                        quantity = Integer.parseInt(parts[0]); // Convertir la quantité en entier
-                        ingredientName = parts[1]; // Extraire le nom de la ressource
+                        quantity = Integer.parseInt(parts[0]);
+                        ingredientName = parts[1];
                     } catch (NumberFormatException e) {
-                        ingredientName = ingredientEntry; // Si erreur, on garde l'entrée brute
+                        ingredientName = ingredientEntry;
                     }
                 }
-
                 Object ingredientObject = getResourceFromName(ingredientName);
                 if (ingredientObject != null) {
-                    // Créer un panneau vertical pour l'image et le nom
                     JPanel ingredientPanel = new JPanel();
                     ingredientPanel.setLayout(new BoxLayout(ingredientPanel, BoxLayout.Y_AXIS));
-
-                    // Image de l'ingrédient
                     ImageIcon ingredientIcon = imageMap.get(ingredientObject);
-                    ingredientIcon = new ImageIcon(ingredientIcon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH)); // Redimensionner
+                    ingredientIcon = new ImageIcon(ingredientIcon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH));
                     JLabel ingredientImageLabel = new JLabel(ingredientIcon);
-
-                    // Nom de l'ingrédient
                     JLabel ingredientNameLabel = new JLabel("<html><center>" + ingredientName + "</center></html>");
                     ingredientNameLabel.setHorizontalAlignment(SwingConstants.CENTER);
-
-                    // Quantité affichée devant l'image
                     JLabel quantityLabel = new JLabel(quantity + "x");
                     quantityLabel.setHorizontalAlignment(SwingConstants.CENTER);
-
-                    // Ajouter les composants au panneau vertical
-                    ingredientPanel.add(quantityLabel);        // Quantité au-dessus
-                    ingredientPanel.add(ingredientImageLabel); // Image
-                    ingredientPanel.add(ingredientNameLabel);  // Nom en dessous
-
-                    // Ajouter l'ingrédient au panneau principal
+                    ingredientPanel.add(quantityLabel);
+                    ingredientPanel.add(ingredientImageLabel);
+                    ingredientPanel.add(ingredientNameLabel);
                     recettePanel.add(ingredientPanel);
                 }
             }
         }
-
-        // Ajouter une flèche entre les ingrédients et le produit final
         JLabel arrowLabel = new JLabel("→");
         arrowLabel.setFont(new Font("Arial", Font.BOLD, 30));
         recettePanel.add(arrowLabel);
-
-        // Ajouter l'image du produit final
         JPanel productPanel = new JPanel();
         productPanel.setLayout(new BoxLayout(productPanel, BoxLayout.Y_AXIS));
-
         ImageIcon resourceIcon = imageMap.get(resource);
-        resourceIcon = new ImageIcon(resourceIcon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH)); // Redimensionner
+        resourceIcon = new ImageIcon(resourceIcon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH));
         JLabel productImageLabel = new JLabel(resourceIcon);
-
         JLabel productNameLabel = new JLabel("<html><center>" + resourceName + "</center></html>");
         productNameLabel.setHorizontalAlignment(SwingConstants.CENTER);
-
-        productPanel.add(productImageLabel); // Image du produit final
-        productPanel.add(productNameLabel);  // Nom du produit final
-
+        productPanel.add(productImageLabel);
+        productPanel.add(productNameLabel);
         recettePanel.add(productPanel);
-
-        // Ajouter un bouton de crafting
         JButton craftButton = new JButton("Craft");
         craftButton.addActionListener(e -> {
             boolean success = systemdArtisanat.artisanat(resource, inventaire);
             if (success) {
                 JOptionPane.showMessageDialog(
                         CraftingTableau.this,
-                        resourceName + " fabriqué avec succès !",
-                        "Succès",
+                        resourceName + " fabrique avec succes",
+                        "Succes",
                         JOptionPane.INFORMATION_MESSAGE
                 );
             } else {
                 JOptionPane.showMessageDialog(
                         CraftingTableau.this,
-                        "Échec : Pas assez de ressources !",
+                        "Pas assez de ressources",
                         "Erreur",
                         JOptionPane.ERROR_MESSAGE
                 );
             }
         });
         recettePanel.add(craftButton);
-
-        // Ajouter la recette au panneau principal
         panel.add(recettePanel);
     }
-
-    // Fonction pour récupérer une ressource à partir de son nom
     private Object getResourceFromName(String resourceName) {
         for (ResourceTypes.RessourcesDeBases resource : ResourceTypes.RessourcesDeBases.values()) {
             if (resource.getName().equals(resourceName)) {

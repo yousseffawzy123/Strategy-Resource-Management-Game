@@ -17,8 +17,29 @@ public class Jeu extends JPanel implements KeyListener {
         requestFocusInWindow();
         addKeyListener(this);
         carte.genererRessourcesAleatoires(8);
-        
-        
+        JPanel panelBoutons = new JPanel();
+        panelBoutons.setLayout(new FlowLayout());
+        JButton bouttonSauvegarde = new JButton("Sauvegarder");
+        bouttonSauvegarde.addActionListener(e -> {
+        Sauvegarde sauvegarde = new Sauvegarde(carte, joueur);
+
+        new Thread(() -> {
+        sauvegarde.sauvegarder_la_partie("sauvegarde.txt");
+        SwingUtilities.invokeLater(() -> {
+            requestFocusInWindow();
+            System.out.println("Sauvegarde terminée. Le focus est restauré.");
+        });
+        }).start();
+        });
+        panelBoutons.add(bouttonSauvegarde);
+
+        JButton boutonMarche = new JButton("Aller au marché");
+        boutonMarche.addActionListener(e -> {
+        Marche marche = new Marche(joueur);
+        new PageMarche(marche, this, joueur, carte);
+        });
+        panelBoutons.add(boutonMarche);
+        add(panelBoutons, BorderLayout.SOUTH);
     }
 
     @Override
@@ -44,6 +65,12 @@ public class Jeu extends JPanel implements KeyListener {
             case KeyEvent.VK_SHIFT:
                 ramasserRessource();
                 break;
+            case KeyEvent.VK_Q:
+            Recolteuse recolteuse = interagiravecrec(joueur.getX(), joueur.getY());
+                if (recolteuse != null) {
+                new PageRecolteuse(recolteuse);
+            }
+            break;
         }
         carte.ChangerPositionJoueur(ancienX, ancienY, joueur.getX(), joueur.getY(), joueur);
         carte.repaint();
@@ -77,24 +104,19 @@ public class Jeu extends JPanel implements KeyListener {
         int y = joueur.getY();
         Object[][] grille = carte.getGrille();
         Inventaire inventaire = joueur.getInventaire();
-    
-        // Check the cell above
         if (x > 0 && grille[x - 1][y] instanceof ResourceTypes.RessourcesDeBases ressourceHaut) {
             inventaire.ajouterarticle(ressourceHaut, 1);
             grille[x - 1][y] = null;
-            System.out.println("Ressource ramassée : " + ressourceHaut.getName());
             return;
         }
         if (x < carte.getLignes() - 1 && grille[x + 1][y] instanceof ResourceTypes.RessourcesDeBases ressourceBas) {
             inventaire.ajouterarticle(ressourceBas, 1);
             grille[x + 1][y] = null;
-            System.out.println("Ressource ramassée : " + ressourceBas.getName());
             return;
         }
         if (y > 0 && grille[x][y - 1] instanceof ResourceTypes.RessourcesDeBases ressourceGauche) {
             inventaire.ajouterarticle(ressourceGauche, 1);
             grille[x][y - 1] = null;
-            System.out.println("Ressource ramassée : " + ressourceGauche.getName());
             return;
         }
 
@@ -104,8 +126,35 @@ public class Jeu extends JPanel implements KeyListener {
             System.out.println("Ressource ramassée : " + ressourceDroite.getName());
             return;
         }
-        System.out.println("Aucune ressource proche à ramasser.");
     }
+
+    public void setCarte(Carte carte) {
+        this.carte = carte;
+        carte.ajouterObjet(joueur.getX(), joueur.getY(), joueur);
+        this.repaint();
+    }
+    
+    public void setJoueur(Joueur joueur) {
+        this.joueur = joueur;
+    }
+
+    public Recolteuse interagiravecrec(int playerX, int playerY) {
+        Object[][] grille = carte.getGrille();
+        if (playerX > 0 && grille[playerX - 1][playerY] instanceof Recolteuse recolteuseHaut) {
+            return recolteuseHaut;
+        }
+        if (playerX < carte.getLignes() - 1 && grille[playerX + 1][playerY] instanceof Recolteuse recolteuseBas) {
+            return recolteuseBas;
+        }
+        if (playerY > 0 && grille[playerX][playerY - 1] instanceof Recolteuse recolteuseGauche) {
+            return recolteuseGauche;
+        }
+        if (playerY < carte.getCol() - 1 && grille[playerX][playerY + 1] instanceof Recolteuse recolteuseDroite) {
+            return recolteuseDroite;
+        }
+        return null;
+    }
+    
     
 
 }

@@ -8,17 +8,23 @@ public class Inventaire {
         this.items = new HashMap<>();
     }
 
-    public void ajouterarticle(Object resource, int quantity) {
-        items.put(resource, items.getOrDefault(resource, 0) + quantity);
+    public void ajouterarticle(Object article, int quantite) {
+        if (quantite > 0) {
+            items.put(article, items.getOrDefault(article, 0) + quantite);
+            System.out.println("Ajouté " + quantite + " x " + article + " dans l'inventaire.");
+        }
     }
 
-    public boolean supprimer(Object resource, int quantity) {
-        int currentCount = items.getOrDefault(resource, 0);
-        if (currentCount >= quantity) {
-            items.put(resource, currentCount - quantity);
-            return true;
+    public void supprimer(Object article, int quantite) {
+        if (items.containsKey(article)) {
+            int currentQuantity = items.get(article);
+            if (currentQuantity > quantite) {
+                items.put(article, currentQuantity - quantite);
+            } else {
+                items.remove(article);
+            }
+            System.out.println("Supprimé " + quantite + " x " + article + " de l'inventaire.");
         }
-        return false; // Not enough resources
     }
 
     public int getnombredarticle(Object resource) {
@@ -37,6 +43,10 @@ public class Inventaire {
     }
     public HashMap<Object, Integer> obtenirArticle(){
         return items;
+    }
+
+    public boolean contientArticle(Object article, int quantite) {
+        return items.getOrDefault(article, 0) >= quantite;
     }
     
 }
