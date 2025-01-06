@@ -41,6 +41,10 @@ public class Inventaire {
             System.out.println("- " + entry.getKey() + ": " + entry.getValue());
         }
     }
+    public void viderInventaire() {
+    this.items.clear(); // 'articles' est la map qui contient les ressources
+}
+
     public HashMap<Object, Integer> obtenirArticle(){
         return items;
     }
