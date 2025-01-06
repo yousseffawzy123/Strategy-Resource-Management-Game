@@ -59,7 +59,7 @@ public class PageDeDepart extends JFrame {
         sauvegardes.setBorder(BorderFactory.createEmptyBorder(10,30,10,30));
         sauvegardes.addActionListener((ActionEvent e) -> {
             JFileChooser fileChooser = new JFileChooser();
-            fileChooser.setDialogTitle("Sélectionner une sauvegarde");
+            fileChooser.setDialogTitle("Selectionner une sauvegarde");
             fileChooser.setCurrentDirectory(new File("."));
             int result = fileChooser.showOpenDialog(this);
         
@@ -81,7 +81,7 @@ public class PageDeDepart extends JFrame {
                     jeuFrame.setVisible(true);
                     this.dispose();
                 } else {
-                    JOptionPane.showMessageDialog(this, "Fichier invalide ou introuvable.", "Erreur", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(this, "Fichier invalide", "Erreur", JOptionPane.ERROR_MESSAGE);
                 }
             }
         });

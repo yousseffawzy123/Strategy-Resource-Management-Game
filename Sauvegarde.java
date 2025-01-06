@@ -19,7 +19,6 @@ public class Sauvegarde {
             for (Map.Entry<Object, Integer> entry : joueur.getInventaire().obtenirArticle().entrySet()) {
                 writer.write(entry.getKey().toString() + ": " + entry.getValue() + "\n");
             }
-            System.out.println("Votre partie a etait sauvegarder dans le fichier: " + fichier);
         } catch (IOException e) {
             System.err.println("Erreur: " + e.getMessage());
         }
@@ -30,11 +29,10 @@ public class Sauvegarde {
             String line;
             line = reader.readLine();
             if (line == null || !line.equals("Inventaire:")) {
-                System.err.println("Erreur: Fichier de sauvegarde invalide ou corrompu.");
+                System.err.println("Fichier de sauvegarde invalide");
                 return;
             }
             while ((line = reader.readLine()) != null && !line.isEmpty()) {
-                System.out.println("Processing line: " + line);
                 String[] parts = line.split(":\\s*");
                 if (parts.length == 2) {
                     try {
@@ -42,11 +40,8 @@ public class Sauvegarde {
                         int quantity = Integer.parseInt(parts[1].trim());
                         ResourceTypes.RessourcesDeBases resource = ResourceTypes.RessourcesDeBases.valueOf(resourceName);
                         joueur.getInventaire().ajouterarticle(resource, quantity);
-                        System.out.println("Ajouté à l'inventaire: " + resource + " (" + quantity + ")");
                     } catch (NumberFormatException e) {
-                        System.err.println("Erreur: Valeur invalide pour la ligne - " + line);
                     } catch (IllegalArgumentException e) {
-                        System.err.println("Erreur: Ressource inconnue - " + line);
                     }
             }
             carte.genererRessourcesAleatoires(8);

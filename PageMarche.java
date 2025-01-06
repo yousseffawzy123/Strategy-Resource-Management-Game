@@ -32,9 +32,6 @@ public class PageMarche extends JFrame {
         if (joueur.getInventaire().contientArticle(ResourceTypes.RessourcesDeBases.OR, prix)) {
             joueur.getInventaire().supprimer(ResourceTypes.RessourcesDeBases.OR, prix);
             carte.ajouterRecolteuse(joueur.getX()+1, joueur.getY()+1);
-            System.out.println("Recolteuse achetée et placée sur la carte.");
-        } else {
-            System.out.println("Vous n'avez pas assez d'or pour acheter une Recolteuse.");
         }
         });
         add(boutonAcheterRecolteuse);

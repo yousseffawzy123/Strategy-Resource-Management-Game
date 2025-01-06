@@ -27,9 +27,6 @@ public class Marche {
             int prix = prixArticles.getOrDefault(article, 0) * quantite;
             joueur.getInventaire().supprimer(article, quantite);
             joueur.getInventaire().ajouterarticle(ResourceTypes.RessourcesDeBases.OR, prix);
-            System.out.println("Vendu " + quantite + " x " + article + " pour " + prix + " pièces d'or.");
-        } else {
-            System.out.println("Vous n'avez pas assez");
         }
     }
     

@@ -32,7 +32,7 @@ public class Jeu extends JPanel implements KeyListener {
         });
         panelBoutons.add(bouttonSauvegarde);
 
-        JButton boutonMarche = new JButton("Aller au marché");
+        JButton boutonMarche = new JButton("Aller au marche");
         boutonMarche.addActionListener(e -> {
         Marche marche = new Marche(joueur);
         new PageMarche(marche, this, joueur, carte);
